@@ -684,7 +684,7 @@ a{color:inherit;text-decoration:none}
 .logo{font:900 30px/1 var(--logo);letter-spacing:.005em;color:var(--ink);font-variation-settings:"wght" var(--lw,900)}
 .nav .logo{font-size:clamp(34px,2.9vw,42px);letter-spacing:.01em;display:inline-flex}
 .nav .logo i{font-style:normal;display:inline-block;font-variation-settings:"wght" 900}
-.nav .logo .g{color:#CF9512;-webkit-text-stroke:1.2px #7A5300;paint-order:stroke fill}
+.nav .logo .g{color:#BF8A1A}
 .logo span{color:var(--goldlogo)}
 .on-dark .logo,.foot .logo{color:var(--paper)}
 .on-dark .logo span,.foot .logo span{color:var(--gold)}
@@ -726,7 +726,9 @@ a{color:inherit;text-decoration:none}
 .sk .img{height:120px;border-radius:8px;background:var(--paper2);margin-top:14px}
 
 /* ---------- nav ---------- */
-.nav{position:absolute;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:clamp(28px,3.4vw,46px) var(--gut)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:clamp(28px,3.4vw,46px) var(--gut);transition:padding .35s ease,background-color .35s ease,box-shadow .35s ease}
+.nav.sc{padding-top:14px;padding-bottom:14px;background:rgba(246,244,239,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(15,15,20,.1)}
+.float{display:none!important}
 .nav .right{display:flex;align-items:center;gap:clamp(18px,2.6vw,34px);font:600 15px var(--disp)}
 .nav .full{display:flex;align-items:center;gap:8px;color:var(--mute)}
 .nav .full i{width:8px;height:8px;border-radius:50%;background:#E5484D}
@@ -751,7 +753,7 @@ a{color:inherit;text-decoration:none}
 .post{position:absolute;left:-6%;right:-6%;top:50%;transform:translateY(-50%) rotate(-2deg);z-index:3;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px 20px 14px;box-shadow:8px 8px 0 var(--blue)}
 .post .r{display:flex;gap:11px;align-items:center;font:700 15px/1.2 var(--disp)}
 .post .r small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:2px}
-.post .av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font:900 15px var(--logo);flex:none}
+.post .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(160deg,#2B3A8F,#1F44E0);overflow:hidden;flex:none}.post .av svg{width:100%;height:100%;fill:#C9D3FF}
 .post p{margin-top:14px;font:500 16px/1.45 var(--disp);color:#222}
 .post .st{display:flex;justify-content:space-between;margin-top:14px;padding-top:11px;border-top:1px solid #eee;font-size:13px;color:var(--mute)}
 .post .st b{color:var(--ink);font-weight:700}
@@ -807,11 +809,11 @@ a{color:inherit;text-decoration:none}
 /* ---------- numbers ---------- */
 .nums{padding:clamp(110px,13vw,180px) var(--gut) clamp(60px,6vw,90px)}
 .nums h2{font-size:clamp(70px,12vw,220px)}
-.ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:clamp(50px,6vw,90px)}
-.nb{background:var(--ink);color:var(--paper);padding:clamp(22px,2.4vw,34px);min-height:clamp(250px,22vw,320px);display:flex;flex-direction:column;justify-content:space-between;border-radius:10px}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:clamp(50px,6vw,90px)}
+.nb{background:var(--ink);color:var(--paper);padding:clamp(24px,2.4vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;border-radius:10px}
 .nb .v{font:800 clamp(44px,4.8vw,84px)/.9 var(--disp);font-variation-settings:"wdth" 75,"opsz" 96;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .nb .l{font:600 13px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#8EA3FF;margin-top:12px}
-.nb .c{font-size:16px;line-height:1.4;color:rgba(246,244,239,.75);margin-top:24px}
+.nb .c{font-size:16px;line-height:1.45;color:rgba(246,244,239,.72);max-width:30ch}
 
 /* ---------- proof ---------- */
 .rec{padding:clamp(60px,6vw,90px) var(--gut) clamp(110px,13vw,180px)}
@@ -822,7 +824,6 @@ a{color:inherit;text-decoration:none}
 .pin2{break-inside:avoid;margin-bottom:clamp(18px,2.2vw,30px);display:block}
 .dm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
 .dm .h{display:flex;align-items:center;gap:10px;font:700 14px/1.2 var(--disp);padding-bottom:12px;border-bottom:1px solid #eee}
-.dm .h i{width:34px;height:34px;border-radius:50%;background:var(--paper2);flex:none}
 .dm .h small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
 .dm .b{margin-top:14px;background:#EEF1FD;border-radius:4px 14px 14px 14px;padding:13px 15px;font:500 16px/1.45 var(--disp);color:#1d1d1f}
 .dm .res{margin-top:12px;font:700 14px var(--disp);color:var(--blue)}
@@ -840,7 +841,7 @@ a{color:inherit;text-decoration:none}
 .writer{background:var(--ink);color:var(--paper);padding:clamp(110px,13vw,180px) var(--gut);overflow:hidden}
 .writer .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
 .writer h2{font-size:clamp(52px,6.6vw,124px)}
-.writer p{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:rgba(246,244,239,.78);max-width:34ch;margin-top:30px}
+.writer p{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:rgba(246,244,239,.78);max-width:40ch;margin-top:26px}
 .writer p b{color:var(--paper);font-weight:700}
 .writer .ghost{margin-top:30px;color:var(--paper)}
 .wall{position:relative;height:clamp(460px,42vw,580px)}
@@ -886,7 +887,6 @@ a{color:inherit;text-decoration:none}
   .hero .wrap{grid-template-columns:1fr}
   .feed{height:420px;max-width:440px;margin-top:20px}
   .writer .grid,.roster .grid{grid-template-columns:1fr}
-  .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .item{grid-template-columns:44px minmax(0,1fr) 30px}
   .item .p{grid-column:2}
   .box{grid-template-columns:1fr;padding-left:0}
@@ -906,8 +906,7 @@ a{color:inherit;text-decoration:none}
   .hero h1{font-size:clamp(56px,17vw,92px)}
   .post{left:0;right:0}
   .ngrid{grid-template-columns:1fr}
-  .nb{min-height:200px}
-  .stamp{top:5%;right:4%}
+  .stamp{position:relative;top:auto;right:auto;display:inline-block;font-size:52px;border-width:5px;padding:6px 16px 2px;margin:0 0 30px 6px}
   .wall{height:640px}
   .fact{width:180px}.fact big{font-size:40px}
   .nametag{width:200px}
@@ -948,7 +947,7 @@ a{color:inherit;text-decoration:none}
       <div class="fwin"><div class="scroll" id="hfeed"></div></div>
       <div class="post">
         <span class="pin">everyone stopped for this one</span>
-        <div class="r"><span class="av">Y</span><div>You<small>Founder &amp; CEO · 2h</small></div></div>
+        <div class="r"><span class="av"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="16" r="7.5"/><path d="M7 38c1.8-8 7.6-12 14-12s12.2 4 14 12z"/></svg></span><div>Fintech founder<small>Founder &amp; CEO · Mumbai · 2h</small></div></div>
         <p>58 investors said no to us. One laughed at our deck while I was still presenting it. Last week we closed our Series A with that same deck.</p>
         <div class="st"><span><b>4,812</b> reactions</span><span><b>391</b> comments · <b>86</b> reposts</span></div>
       </div>
@@ -958,15 +957,15 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="never" id="never">
-  <h2 class="d sp">stuff we will never post for you.</h2>
+  <h2 class="d sp">what we will never post for you.</h2>
   <ul class="cringe">
-    <li><span class="q"><span class="t">"I'm humbled and honoured to announce..."</span></span><span class="w">bas announce karo.</span></li>
-    <li><span class="q"><span class="t">What my dog taught me about B2B sales</span></span><span class="w">bhai.</span></li>
-    <li><span class="q"><span class="t">Agree? 👇</span></span><span class="w">nahi.</span></li>
-    <li><span class="q"><span class="t">I cried in a board meeting. Here's why that's leadership.</span></span><span class="w">please mat karo.</span></li>
-    <li><span class="q"><span class="t">Repost if hard work still matters ♻️</span></span><span class="w">bas karo yaar.</span></li>
+    <li><span class="q"><span class="t">"I'm humbled and honoured to announce..."</span></span><span class="w">just announce it.</span></li>
+    <li><span class="q"><span class="t">What my dog taught me about B2B sales</span></span><span class="w">it didn't.</span></li>
+    <li><span class="q"><span class="t">Agree? 👇</span></span><span class="w">no.</span></li>
+    <li><span class="q"><span class="t">I cried in a board meeting. Here's why that's leadership.</span></span><span class="w">please don't.</span></li>
+    <li><span class="q"><span class="t">Repost if hard work still matters ♻️</span></span><span class="w">it does. no repost needed.</span></li>
   </ul>
-  <p class="end">Your posts will sound like you talking over chai, minus the rambling.</p>
+  <p class="end">Your posts will read the way you speak in a good board meeting: clear, specific and unmistakably yours.</p>
 </section>
 
 <section class="svc" id="services">
@@ -988,13 +987,13 @@ a{color:inherit;text-decoration:none}
       <div class="more"><div class="in"><div class="box">
         <div class="what"><p class="big">You talk, we write. Posts that sound like you on a good day, under your name, three to five times a week.</p><h5>good for</h5><p>Founders and CEOs with opinions and no time to type them.</p></div>
         <div class="gets"><h5>what you get</h5><ul><li>12 to 20 posts a month</li><li>One 20 minute call a week, that's all we need from you</li><li>Carousels and visuals when a post needs one</li><li>We flag the comments worth replying to</li><li>A short report every month on what worked</li></ul></div>
-        <div class="how"><h5>how it goes</h5><ol><li>One long first call so we learn how you talk.</li><li>Every week we dig stories out of your calendar, your wins, your rants.</li><li>Drafts come to your WhatsApp. You say yes, we post.</li></ol><a class="cta" href="https://wa.me/917077247111?text=Hi%20Koushik%2C%20I%27d%20like%20to%20know%20more%20about%20ghostwriting%20at%20Boldface.%20I%27m%20" target="_blank" rel="noopener">get on the list for this <i>→</i></a></div>
+        <div class="how"><h5>how it goes</h5><ol><li>One long first call so we learn how you talk.</li><li>Every week we dig stories out of your calendar, your wins and your opinions.</li><li>Drafts reach you on WhatsApp. Nothing goes live without your approval.</li></ol><a class="cta" href="https://wa.me/917077247111?text=Hi%20Koushik%2C%20I%27d%20like%20to%20know%20more%20about%20ghostwriting%20at%20Boldface.%20I%27m%20" target="_blank" rel="noopener">get on the list for this <i>→</i></a></div>
       </div></div></div>
     </div>
     <div class="srv" id="svc-newsletters">
-      <button class="item" aria-expanded="false"><span class="n">03</span><span class="nm">newsletters</span><span class="p">For the long stuff. Lands straight in your followers' inbox.</span><span class="ar" aria-hidden="true">+</span></button>
+      <button class="item" aria-expanded="false"><span class="n">03</span><span class="nm">newsletters</span><span class="p">For ideas that need more room than a post. Delivered to every subscriber.</span><span class="ar" aria-hidden="true">+</span></button>
       <div class="more"><div class="in"><div class="box">
-        <div class="what"><p class="big">A LinkedIn newsletter pings every subscriber the day it goes out. We write it and run it.</p><h5>good for</h5><p>People whose thinking doesn't fit in a post.</p></div>
+        <div class="what"><p class="big">A LinkedIn newsletter notifies every subscriber the day it goes out. We write it and run it.</p><h5>good for</h5><p>People whose thinking doesn't fit in a post.</p></div>
         <div class="gets"><h5>what you get</h5><ul><li>Name, format and cover design</li><li>One or two editions a month</li><li>Topics planned three months ahead</li><li>Posts that push every edition</li></ul></div>
         <div class="how"><h5>how it goes</h5><ol><li>We pick the one topic you can own.</li><li>Each edition starts with a short call with you.</li><li>You approve, it ships on the same day every time.</li></ol><a class="cta" href="https://wa.me/917077247111?text=Hi%20Koushik%2C%20I%27d%20like%20to%20know%20more%20about%20newsletters%20at%20Boldface.%20I%27m%20" target="_blank" rel="noopener">get on the list for this <i>→</i></a></div>
       </div></div></div>
@@ -1012,14 +1011,14 @@ a{color:inherit;text-decoration:none}
       <div class="more"><div class="in"><div class="box">
         <div class="what"><p class="big">We put you in front of other people's audiences, the ones you'd like to have.</p><h5>good for</h5><p>People who are better out loud than on paper.</p></div>
         <div class="gets"><h5>what you get</h5><ul><li>A shortlist of founders, creators and podcasts worth pairing with</li><li>We pitch them and book the slot</li><li>Questions and talking points ready before you go on</li><li>Clips and posts cut from every session</li></ul></div>
-        <div class="how"><h5>how it goes</h5><ol><li>We find people whose audience you want.</li><li>We pitch, book and prep you.</li><li>You show up and talk. We turn it into a week of posts.</li></ol><a class="cta" href="https://wa.me/917077247111?text=Hi%20Koushik%2C%20I%27d%20like%20to%20know%20more%20about%20collaborations%20at%20Boldface.%20I%27m%20" target="_blank" rel="noopener">get on the list for this <i>→</i></a></div>
+        <div class="how"><h5>how it goes</h5><ol><li>We find people whose audience you want.</li><li>We pitch, book and prep you.</li><li>You show up prepared. We turn each session into a week of posts.</li></ol><a class="cta" href="https://wa.me/917077247111?text=Hi%20Koushik%2C%20I%27d%20like%20to%20know%20more%20about%20collaborations%20at%20Boldface.%20I%27m%20" target="_blank" rel="noopener">get on the list for this <i>→</i></a></div>
       </div></div></div>
     </div>
     <div class="srv" id="svc-company-page">
       <button class="item" aria-expanded="false"><span class="n">06</span><span class="nm">company page</span><span class="p">Your page and your leadership team, finally sounding like one company.</span><span class="ar" aria-hidden="true">+</span></button>
       <div class="more"><div class="in"><div class="box">
         <div class="what"><p class="big">Your company page and your leaders, telling the same story instead of five different ones.</p><h5>good for</h5><p>Companies that are hiring, raising or entering a new market.</p></div>
-        <div class="gets"><h5>what you get</h5><ul><li>Company page rebuilt</li><li>Regular posts for the page</li><li>One story the founders, leaders and page all tell</li><li>Posts your team can share without cringing</li></ul></div>
+        <div class="gets"><h5>what you get</h5><ul><li>Company page rebuilt</li><li>Regular posts for the page</li><li>One story the founders, leaders and page all tell</li><li>Posts your team will actually want to share</li></ul></div>
         <div class="how"><h5>how it goes</h5><ol><li>We go through the page and every leader's profile.</li><li>We set the story and a monthly calendar.</li><li>We run it, every week.</li></ol><a class="cta" href="https://wa.me/917077247111?text=Hi%20Koushik%2C%20I%27d%20like%20to%20know%20more%20about%20company%20pages%20at%20Boldface.%20I%27m%20" target="_blank" rel="noopener">get on the list for this <i>→</i></a></div>
       </div></div></div>
     </div>
@@ -1037,29 +1036,27 @@ a{color:inherit;text-decoration:none}
 <section class="nums" id="numbers">
   <h2 class="d sp">the numbers.</h2>
   <div class="ngrid">
-    <div class="nb"><div><div class="v" data-n="55000000" data-s="+">0</div><div class="l">impressions</div></div><div class="c">Basically all of Kerala, one and a half times.</div></div>
-    <div class="nb"><div><div class="v" data-n="265000" data-s="+">0</div><div class="l">followers built</div></div><div class="c">Wankhede, full, eight times.</div></div>
-    <div class="nb"><div><div class="v" data-n="35" data-s="+">0</div><div class="l">founders &amp; CEOs</div></div><div class="c">We keep the list short on purpose.</div></div>
-    <div class="nb"><div><div class="v" data-n="0" data-s="">0</div><div class="l">bots or pods</div></div><div class="c">Every view is a real person.</div></div>
+    <div class="nb"><div><div class="v" data-n="55000000" data-s="+">0</div><div class="l">impressions</div></div><div class="c">All organic, across client accounts.</div></div>
+    <div class="nb"><div><div class="v" data-n="265000" data-s="+">0</div><div class="l">followers built</div></div><div class="c">Earned one post at a time. Nothing bought.</div></div>
+    <div class="nb"><div><div class="v" data-n="35" data-s="+">0</div><div class="l">founders &amp; CEOs</div></div><div class="c">Across India, the Gulf and beyond. We keep the list short on purpose.</div></div>
   </div>
 </section>
 
 <section class="rec" id="proof">
   <div class="head">
     <h2 class="d sp">proof.</h2>
-    <p>real messages from real clients.</p>
   </div>
   <div class="board">
-    <div class="pin2"><div class="dm"><div class="h"><i></i><div>Fintech CEO<small>Mumbai</small></div></div><div class="b">An investor reached out saying he had been following my content for weeks. That one post changed everything.</div><div class="res">11,000 followers in 5 months</div></div></div>
+    <div class="pin2"><div class="dm"><div class="h"><div>Fintech CEO<small>Mumbai</small></div></div><div class="b">An investor reached out saying he had been following my content for weeks. That one post changed everything.</div><div class="res">11,000 followers in 5 months</div></div></div>
     <a class="pin2" href="/work/"><div class="file"><div class="fh"><span>file 01</span><span>fintech founder, mumbai</span></div><div class="big"><s>400</s> → 12K</div><div class="what">followers in 9 months</div></div></a>
-    <div class="pin2"><div class="dm"><div class="h"><i></i><div>Legal consultant<small>Hyderabad</small></div></div><div class="b">I genuinely thought LinkedIn would not work for someone in law. I was completely wrong.</div><div class="res">7,000 followers</div></div></div>
+    <div class="pin2"><div class="dm"><div class="h"><div>Legal consultant<small>Hyderabad</small></div></div><div class="b">I genuinely thought LinkedIn would not work for someone in law. I was completely wrong.</div><div class="res">7,000 followers</div></div></div>
     <a class="pin2" href="/work/"><div class="file"><div class="fh"><span>file 05</span><span>cfo, pune</span></div><div class="big">5,200</div><div class="what">followers in 8 months</div><div class="who">His profile used to be two sentences long.</div></div></a>
-    <div class="pin2"><div class="dm"><div class="h"><i></i><div>Business coach<small>New Delhi</small></div></div><div class="b">I had been posting for two years with almost nothing to show for it. In three months with Boldface, everything changed.</div><div class="res">6,500x impressions</div></div></div>
-    <div class="pin2"><div class="dm"><div class="h"><i></i><div>CFO<small>Mumbai</small></div></div><div class="b">I had spent 20 years building expertise in finance. Boldface built the profile that actually showed it to the right people.</div><div class="res">5,200 followers</div></div></div>
+    <div class="pin2"><div class="dm"><div class="h"><div>Business coach<small>New Delhi</small></div></div><div class="b">I had been posting for two years with almost nothing to show for it. In three months with Boldface, everything changed.</div><div class="res">6,500x impressions</div></div></div>
+    <div class="pin2"><div class="dm"><div class="h"><div>CFO<small>Mumbai</small></div></div><div class="b">I had spent 20 years building expertise in finance. Boldface built the profile that actually showed it to the right people.</div><div class="res">5,200 followers</div></div></div>
     <a class="pin2" href="/work/"><div class="file"><div class="fh"><span>file 06</span><span>legal practice, hyderabad</span></div><div class="big">3x</div><div class="what">inbound in 6 months</div></div></a>
-    <div class="pin2"><div class="dm"><div class="h"><i></i><div>D2C founder<small>Bangalore</small></div></div><div class="b">People followed and engaged because they believed in the founder, not just the product.</div><div class="res">8,000 followers</div></div></div>
+    <div class="pin2"><div class="dm"><div class="h"><div>D2C founder<small>Bangalore</small></div></div><div class="b">People followed and engaged because they believed in the founder, not just the product.</div><div class="res">8,000 followers</div></div></div>
     <a class="pin2" href="/work/"><div class="file"><div class="fh"><span>file 09</span><span>consultant, dubai</span></div><div class="big">3</div><div class="what">speaking stages in 12 months</div></div></a>
-    <div class="pin2"><div class="dm"><div class="h"><i></i><div>Strategy consultant<small>Pune</small></div></div><div class="b">The people coming in already understand what we do, which makes every conversation easier.</div><div class="res">3x inbound in 90 days</div></div></div>
+    <div class="pin2"><div class="dm"><div class="h"><div>Strategy consultant<small>Pune</small></div></div><div class="b">The people coming in already understand what we do, which makes every conversation easier.</div><div class="res">3x inbound in 90 days</div></div></div>
   </div>
   <div class="all"><a class="btn-ink" href="/work/">read all 10 case files →</a></div>
 </section>
@@ -1067,13 +1064,14 @@ a{color:inherit;text-decoration:none}
 <section class="writer" id="writer">
   <div class="grid">
     <div>
-      <h2 class="d sp">who writes all this?</h2>
-      <p><b>Koushik Agarwalla.</b> Three books, a TEDx he organised, and stints with Unacademy and Emergent AI. Every post we publish goes past him first.</p>
+      <h2 class="d sp">who does the work?</h2>
+      <p><b>A small senior team of writers and strategists, led by Koushik Agarwalla.</b> Together we have built 265,000+ followers and 55M+ organic impressions for 35+ founders and executives.</p>
+      <p>Koushik sets the positioning for every client and reviews every post before it reaches you. He was Chief Organiser of a TEDx and has worked with Unacademy and Emergent AI.</p>
       <a class="ghost" href="https://www.linkedin.com/in/koushik-agarwalla" target="_blank" rel="noopener">find him on linkedin ↗</a>
     </div>
     <div class="wall">
       <div class="stk" data-w="0" style="--r:-6deg"><div class="nametag"><div class="t">HELLO<small>my name is</small></div><div class="n">Koushik</div></div></div>
-      <div class="stk" data-w="1" style="--r:5deg"><div class="fact"><big>3</big><span>books published</span></div></div>
+      <div class="stk" data-w="1" style="--r:5deg"><div class="fact"><big>265K+</big><span>followers built for clients</span></div></div>
       <div class="stk" data-w="2" style="--r:-4deg"><div class="fact k"><big>TEDx</big><span>chief organiser</span></div></div>
       <div class="stk" data-w="3" style="--r:6deg"><div class="fact"><big>Unacademy</big><span>worked with</span></div></div>
       <div class="stk" data-w="4" style="--r:-7deg"><div class="fact k"><big>Emergent AI</big><span>worked with</span></div></div>
@@ -1245,6 +1243,9 @@ a{color:inherit;text-decoration:none}
       onUpdate:function(){ nl.forEach(function(c){ c.style.fontVariationSettings = '"wght" ' + Math.round(gsap.getProperty(c, "--w")); }); }});
   }
   window.logoWave = logoWave;
+  var navEl = document.querySelector(".nav");
+  function navState(){ navEl.classList.toggle("sc", scrollY > 30); }
+  navState(); addEventListener("scroll", navState, {passive:true});
   document.getElementById("navlogo").addEventListener("mouseenter", logoWave);
 
   /* footer: the wordmark gets bolder wherever your cursor goes */
