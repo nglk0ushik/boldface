@@ -265,7 +265,7 @@ For people who want to run their own LinkedIn with expert help. All six are book
 - [Getting a leadership team started on LinkedIn: a practical first month](https://boldface.online/playbook/linkedin-for-leadership-teams-getting-started/): A practical first month plan for getting a CEO and leadership team active on LinkedIn: who goes first, lanes, a simple guideline, a shared calendar and support.
 
 ## Reference
-- [LinkedIn glossary: 115 terms in plain English](https://boldface.online/linkedin-glossary/)
+- [LinkedIn glossary: LinkedIn terms in plain English](https://boldface.online/linkedin-glossary/)
 
 ## Optional
 - [Full text of every page](https://boldface.online/llms-full.txt)
