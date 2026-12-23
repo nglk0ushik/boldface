@@ -659,6 +659,21 @@
    ]
   },
   {
+   "@type": "VideoObject",
+   "@id": "https://boldface.online/#film",
+   "name": "Boldface, the film",
+   "description": "A 66 second film about Boldface, the LinkedIn ghostwriting and personal branding agency for founders and leaders across India and the Gulf.",
+   "thumbnailUrl": [
+    "https://boldface.online/media/trailer-poster.jpg"
+   ],
+   "uploadDate": "2026-12-23",
+   "duration": "PT1M6S",
+   "contentUrl": "https://boldface.online/media/hls/master.m3u8",
+   "publisher": {
+    "@id": "https://boldface.online/#organization"
+   }
+  },
+  {
    "@type": "FAQPage",
    "@id": "https://boldface.online/#faq",
    "mainEntity": [
@@ -1027,6 +1042,40 @@ a{color:inherit;text-decoration:none}
   .nametag{width:200px}
 }
 .still *{animation:none!important;transition:none!important}
+/* film:start */
+.film{background:var(--ink);color:var(--paper);padding:clamp(26px,3.4vw,48px) var(--gut) clamp(84px,9vw,130px)}
+.film .fhead{display:flex;justify-content:space-between;gap:20px;font:700 12px/1 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:#a09d94;margin-bottom:16px}
+.film .frame{position:relative;display:block;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer;overflow:hidden;border-radius:4px;outline-offset:6px}
+.film .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;pointer-events:none}
+.film .frame.live video{opacity:1}
+.film .play{position:absolute;left:clamp(14px,2vw,30px);bottom:clamp(14px,2vw,30px);display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:17px 24px 16px 20px;font:800 clamp(17px,1.5vw,22px)/1 var(--disp);font-variation-settings:"wdth" 85,"opsz" 30;text-transform:lowercase;box-shadow:4px 4px 0 #000;transition:transform .2s,box-shadow .2s}
+.film .play i{width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--ink)}
+.film .frame:hover .play,.film .frame:focus-visible .play{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.filmbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,48px)}
+.filmbox.on{display:flex}
+.filmbox .fv{position:relative;width:min(100%,calc((100vh - 2 * clamp(12px,3vw,48px)) * 16 / 9));aspect-ratio:16/9}
+@supports (height:100dvh){.filmbox .fv{width:min(100%,calc((100dvh - 2 * clamp(12px,3vw,48px)) * 16 / 9))}}
+.filmbox video{display:block;width:100%;height:100%;background:#000}
+.filmbox .fx{position:absolute;top:clamp(10px,2vw,22px);right:clamp(10px,2vw,22px);z-index:2;width:48px;height:48px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);cursor:pointer}
+.filmbox .fx span{position:absolute;left:12px;right:12px;top:50%;height:3px;margin-top:-1.5px;background:var(--ink);transform:rotate(45deg)}
+.filmbox .fx span+span{transform:rotate(-45deg)}
+.filmbox .fend{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vw,34px);background:rgba(14,14,16,.9);color:var(--paper);text-align:center}
+.filmbox.ended .fend{display:flex}
+.filmbox .fend .d{font-size:clamp(54px,9vw,150px)}
+.filmbox .fa{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
+.filmbox .again{color:var(--paper);background:none;border:0;border-bottom:2px solid currentColor;cursor:pointer}
+body.filmopen{overflow:hidden}
+@media (max-width:640px){
+  .film{padding:22px 0 56px}
+  .film .fhead{padding:0 var(--gut);font-size:11px;letter-spacing:.2em}
+  .film .frame{border-radius:0;overflow:visible;margin-bottom:76px}
+  .film .frame video{border-radius:0}
+  .film .play{left:var(--gut);right:var(--gut);bottom:auto;top:calc(100% + 18px);justify-content:center;padding:16px 18px 15px;font-size:17px;gap:12px;box-shadow:3px 3px 0 #000}
+  .film .play i{border-width:7px 0 7px 12px}
+  .filmbox{padding:0}
+  .filmbox .fv{width:100%}
+}
+/* film:end */
 </style>
 <style>
 /* homepage only: kept out of the shared style block so inner pages stay unchanged */
@@ -1085,6 +1134,14 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
   <div class="tape" aria-hidden="true"><div class="mv"><span>profiles</span><span>ghostwriting</span><span>newsletters</span><span>outreach</span><span>lives &amp; podcasts</span><span>company pages</span><span>audits</span></div></div>
+</section>
+
+<section class="film" id="film" aria-label="Boldface, the film">
+  <div class="fhead"><span>the film</span><span>66 seconds, sound on</span></div>
+  <div class="frame" data-film data-poster="/media/loop-poster.jpg" role="button" tabindex="0" aria-label="Play the Boldface film with sound">
+    <video class="loop" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video>
+    <span class="play"><i></i>watch the film</span>
+  </div>
 </section>
 
 <section class="whofor" id="who">
@@ -1274,7 +1331,7 @@ a{color:inherit;text-decoration:none}
   if (hasG) gsap.registerPlugin(ScrollTrigger);
   var lenis = null;
   if (!still && window.Lenis) {
-    lenis = new Lenis({lerp:.1});
+    lenis = new Lenis({lerp:.1}); window.bfLenis = lenis;
     if (hasG) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(function(t){ lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
   }
   function openSrv(el, on){
@@ -1474,5 +1531,6 @@ a{color:inherit;text-decoration:none}
   ScrollTrigger.create({trigger:".never", start:"top 40%", endTrigger:".roster", end:"top 80%", onToggle:function(s){ fl.classList.toggle("on", s.isActive); }});
 })();
 </script>
+<script src="/assets/film.js" defer></script>
 </body>
 </html>
